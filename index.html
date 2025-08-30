@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lời khen cho bạn</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(120deg, #89f7fe, #66a6ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+    }
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      max-width: 400px;
+      animation: fade 1s ease-in-out;
+    }
+    h1 {
+      font-size: 1.8rem;
+      color: #333;
+    }
+    @keyframes fade {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1 id="compliment"></h1>
+  </div>
+
+  <script>
+    const compliments = [
+      "Bạn thật tuyệt vời! 🌟",
+      "Không ai sáng bằng nụ cười của bạn 😍",
+      "Bạn là nguồn cảm hứng cho mọi người 💪",
+      "Bạn thông minh và tài năng ✨",
+      "Thế giới may mắn vì có bạn 🌍",
+      "Bạn chính là best friend mà ai cũng muốn có ❤️"
+    ];
+
+    function randomCompliment() {
+      const randomIndex = Math.floor(Math.random() * compliments.length);
+      document.getElementById("compliment").innerText = compliments[randomIndex];
+    }
+
+    randomCompliment();
+    setInterval(randomCompliment, 5000); // đổi lời khen mỗi 5s
+  </script>
+</body>
+</html>
